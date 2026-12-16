@@ -1390,6 +1390,11 @@ img {
   .cv-reel { max-width: 300px; margin: 0 auto; }
 }
 
+/* room for the floating theme button */
+@media (min-width: 961px) {
+  .project-page .project-head { padding-right: 48px; }
+}
+
 /* noyau media */
 .project-media__video.noyau-demo { aspect-ratio: 16 / 10; }
 .noyau-phone {

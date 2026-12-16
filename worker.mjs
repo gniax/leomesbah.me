@@ -105,6 +105,19 @@ const PROJECT_META = {
       "Responsive marketing site.",
     ],
   },
+  "better-invaders": {
+    title: "Better Invaders — Léo Mesbah",
+    name: "Better Invaders",
+    description:
+      "Open-source iOS and Android companion app for FlashInvaders players: a worldwide map of 4,000+ geolocated Invader mosaics with offline-first tracking.",
+    image: "/assets/images/projects/better-invaders.png",
+    category: "SoftwareApplication",
+    highlights: [
+      "Worldwide map of 4,000+ geolocated Invader mosaics with distance sorting and compass navigation.",
+      "Route planning and local proximity notifications, all data persisted on-device without an account.",
+      "On-device OCR (ML Kit) to import an existing collection from screenshots.",
+    ],
+  },
   coinvote: {
     title: "Coinvote.cc — Léo Mesbah",
     name: "Coinvote.cc",
@@ -709,6 +722,11 @@ function renderDesignSnapshot(item) {
   `;
 }
 
+// Social crawlers do not render SVG previews.
+function projectShareImage(meta) {
+  return absoluteUrl(meta.image && !meta.image.endsWith(".svg") ? meta.image : DEFAULT_OG_IMAGE);
+}
+
 function getRouteInfo(url) {
   const path = normalizePath(url.pathname);
 
@@ -754,7 +772,7 @@ function getRouteInfo(url) {
     return {
       title: meta.title,
       description: meta.description,
-      image: absoluteUrl(meta.image || DEFAULT_OG_IMAGE),
+      image: projectShareImage(meta),
       url: absoluteUrl(path),
       canonical: absoluteUrl(path),
       type: "article",
@@ -766,7 +784,7 @@ function getRouteInfo(url) {
           name: meta.name,
           headline: meta.name,
           description: meta.description,
-          image: absoluteUrl(meta.image || DEFAULT_OG_IMAGE),
+          image: projectShareImage(meta),
           url: absoluteUrl(path),
           author: {
             "@type": "Person",
@@ -853,7 +871,7 @@ class ContentRewriter {
 }
 
 function rewriteHtml(response, route) {
-  const jsonLd = JSON.stringify(route.jsonLd.length === 1 ? route.jsonLd[0] : route.jsonLd);
+  const jsonLd = JSON.stringify(route.jsonLd.length === 1 ? route.jsonLd[0] : route.jsonLd).replace(/</g, "\\u003c");
   return new HTMLRewriter()
     .on("title", new ContentRewriter(route.title))
     .on('meta[name="description"]', new AttrRewriter("content", route.description))
@@ -868,13 +886,15 @@ function rewriteHtml(response, route) {
     .on('meta[name="twitter:description"]', new AttrRewriter("content", route.description))
     .on('meta[name="twitter:image"]', new AttrRewriter("content", route.image))
     .on("#main-view", new ContentRewriter(route.snapshot, true))
-    .on("#route-structured-data", new ContentRewriter(jsonLd))
+    .on("#route-structured-data", new ContentRewriter(jsonLd, true))
     .transform(response);
 }
 
 function withHeader(response, headerValue) {
   const headers = new Headers(response.headers);
   headers.set("x-robots-tag", headerValue);
+  // The asset ETag describes index.html, not the rewritten page.
+  headers.delete("etag");
   return new Response(response.body, {
     status: response.status,
     statusText: response.statusText,

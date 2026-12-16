@@ -922,6 +922,7 @@ const projects = {
   noyau: {
     featured: true,
     logo: "assets/images/logos/noyau.svg",
+    shareImage: "/assets/images/noyau/og.png",
     category: "systems",
     filters: ["ai", "tools", "software"],
     sortYear: 2026,
@@ -2432,7 +2433,7 @@ function seoFor(s = state) {
     return {
       title: `${p.title} — ${suffix}`,
       description: p.summary || DEFAULT_DESCRIPTION,
-      image: p.logo ? `/${p.logo.replace(/^\//, "")}` : DEFAULT_OG_IMAGE,
+      image: p.shareImage ? p.shareImage : p.logo ? `/${p.logo.replace(/^\//, "")}` : DEFAULT_OG_IMAGE,
       type: "article",
     };
   }
