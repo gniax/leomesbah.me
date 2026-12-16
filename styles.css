@@ -4213,7 +4213,7 @@ svg {
 }
 
 /* ==========================================================================
-   Positioning: proof row, skill domains, availability, What I do
+   Positioning: proof row, skill domains, What I do
    ========================================================================== */
 
 .hero__proof {
@@ -4272,28 +4272,6 @@ svg {
   background: var(--panel-bg);
   color: var(--muted);
   font-size: 10px;
-}
-
-.identity__availability {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-top: 8px !important;
-  padding: 3px 9px;
-  border: var(--border-w) solid color-mix(in srgb, var(--accent) 35%, var(--rule));
-  border-radius: 999px;
-  background: var(--accent-soft);
-  color: var(--accent) !important;
-  font-size: 10px !important;
-  font-weight: 600;
-  cursor: default;
-}
-.identity__availability span {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: currentColor;
-  box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 20%, transparent);
 }
 
 .list-row--lead > div > strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; }
