@@ -1181,7 +1181,7 @@ const projects = {
     },
   },
   vinted: {
-    featured: true,
+    featured: false,
     logo: "assets/images/logos/vinted.svg",
     category: "systems",
     filters: ["tools", "automation"],
