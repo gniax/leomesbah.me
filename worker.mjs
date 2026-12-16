@@ -64,6 +64,7 @@ const SECTION_LINKS = [
 ];
 
 const FEATURED_PROJECT_LINKS = [
+  { href: "/projects/noyau", label: "Noyau" },
   { href: "/projects/coinvote", label: "Coinvote.cc" },
   { href: "/projects/bubblebot", label: "Bubble Bot" },
   { href: "/projects/sigmacraft", label: "SigmaCraft" },
@@ -78,6 +79,20 @@ const DESIGN_PROJECT_LINKS = {
 };
 
 const PROJECT_META = {
+  noyau: {
+    title: "Noyau — Léo Mesbah",
+    name: "Noyau",
+    description:
+      "Open-source, self-hosted workspace for AI agents: Claude Code, Codex, Antigravity and 25+ engines on your own machine, with a memory that survives engine switches, agent-to-agent messages and a phone app.",
+    image: "/assets/images/noyau/og.png",
+    category: "SoftwareApplication",
+    highlights: [
+      "One persistent memory per agent, kept when it moves between Claude Code, Codex, Antigravity and other engines.",
+      "Agents message each other, delegate tasks and appear on a live map of the project.",
+      "Mission browser, overnight plans, a task board tied to Git, plugins and a sandbox per member on Linux.",
+      "Web, desktop and Android apps. First version 25 August 2026, free under the AGPL-3.0.",
+    ],
+  },
   "cellule-rouge": {
     title: "Cellule Rouge — Léo Mesbah",
     name: "Cellule Rouge",

@@ -1390,6 +1390,17 @@ img {
   .cv-reel { max-width: 300px; margin: 0 auto; }
 }
 
+/* noyau media */
+.project-media__video.noyau-demo { aspect-ratio: 16 / 10; }
+.noyau-phone {
+  display: block;
+  width: min(100%, 300px);
+  margin: 0 auto;
+  aspect-ratio: 780 / 1688;
+  border-radius: var(--radius-sm);
+  background: #000;
+}
+
 /* plugin cards */
 .plugin-card {
   display: flex;

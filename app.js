@@ -925,36 +925,58 @@ const projects = {
     category: "systems",
     filters: ["ai", "tools", "software"],
     sortYear: 2026,
-    sortMonth: 10,
-    railNote: "multi-agent memory, agent-to-agent, any engine",
+    sortMonth: 12,
+    railNote: "open source, agent memory, any engine",
     period: "current",
-    kind: "Local control center",
+    kind: "Open-source AI agent workspace",
     title: "Noyau",
     summary:
-      "Local control center for CLI coding agents: Claude Code, Codex and Antigravity run side by side in persistent tmux sessions, share a memory that survives engine switches, hand work to each other and drop deliverables in shared project files.",
-    tech: ["Node.js", "Express", "React", "WebSocket", "tmux", "pdf.js", "Capacitor", "Linux"],
-    meta: ["Multi-agent", "Persistent memory", "Agent-to-agent", "Project map", "PWA & native app", "EN / FR", "Self-hosted"],
+      "Self-hosted workspace for AI agents: Claude Code, Codex, Antigravity and 25+ engines run side by side in persistent tmux sessions on your own machine, share a memory that survives engine switches, hand work to each other and stay reachable from your phone.",
+    tech: ["Node.js", "Express", "React", "WebSocket", "tmux", "Capacitor", "Linux"],
+    meta: ["Multi-agent", "Persistent memory", "Agent-to-agent", "Mission browser", "Multi-user sandbox", "Web, desktop & Android", "Plugin SDK", "AGPL-3.0", "Self-hosted"],
     points: [
-      "One agent, any engine: switch an agent from Claude Code to Codex or Antigravity and back in the same tmux pane — identity, project and context carry over through an automatic handover.",
-      "Persistent multi-agent memory: durable notes, decisions and checkpoints per agent, injected at start-up and after every switch, written by the agents themselves before their context changes.",
-      "Agents talk to each other from their own terminal (list, read context, send, create), with messages queued while you type; a live project map shows who runs what and who talks to whom, plus the APIs detected in the code.",
-      "Shared files per project with one-click previews in the chat (images, PDF via pdf.js, media, CSV), a Trello-style task board in Markdown fed by a prompt hook, optional modules and an English/French UI.",
+      "One agent, any engine: switch an agent from Claude Code to Codex or Antigravity and back in the same thread — identity, project and memory carry over.",
+      "Agents work as a team from their own terminal: they list, read, message and create each other, split a mission and wait for the results.",
+      "Follow and steer from anywhere: web app, desktop apps for Linux, Windows and macOS, and an Android app on Google Play, with push notifications you can answer in place. The App Store version is coming.",
+      "Self-hosted by design: code, transcripts and notes stay on the machine, with no telemetry and no mandatory cloud account. Prompts only go to the AI providers you choose.",
     ],
     links: [
-      { label: "View source", url: "https://github.com/gniax/noyau" },
+      { label: "Open site", url: "https://getnoyau.com" },
+      { label: "Try the live demo", url: "https://getnoyau.com/demo/?tour=1&lang=en" },
+      { label: "Install", url: "https://getnoyau.com/download/" },
+      { label: "View source", url: "https://github.com/getnoyau/noyau" },
+      { label: "Changelog", url: "https://getnoyau.com/changelog/" },
+      { label: "Compare", url: "https://getnoyau.com/compare/" },
     ],
     media() {
-      return renderSlider("noyau-media", [
-        "assets/images/noyau/hero.jpg",
-        "assets/images/noyau/terminal.png",
-        "assets/images/noyau/provider-switch.png",
-        "assets/images/noyau/agent-memory.png",
-        "assets/images/noyau/project-map.png",
-        "assets/images/noyau/shared-files.png",
-        "assets/images/noyau/dashboard.png",
-        "assets/images/noyau/todos-board.png",
-        "assets/images/noyau/projects.png",
-      ]);
+      const screens = ["cockpit", "agents", "map", "memory", "browser", "plans", "board", "multichat", "team", "plugins"];
+      return `
+        ${renderTabs("noyau-tabs", [
+          {
+            label: "Demo",
+            content: `<video class="project-media__video noyau-demo" src="assets/files/noyau/demo.mp4" poster="assets/files/noyau/demo-poster.webp" controls muted loop playsinline preload="none" data-hover-play aria-label="Noyau moving an agent from Claude to Codex with its memory"></video>`,
+          },
+          { label: "Screens", content: renderSlider("noyau-media", screens.map((name) => `assets/images/noyau/${name}.webp`)) },
+          {
+            label: "Phone",
+            content: `<video class="noyau-phone" src="assets/files/noyau/phone.mp4" poster="assets/files/noyau/phone-poster.webp" controls muted loop playsinline preload="none" data-hover-play aria-label="Following an agent from the Noyau phone app"></video>`,
+          },
+        ])}
+        <div class="cv-phase">
+          <p class="cv-phase__period">First version 25 August 2026 · v0.309.1 on 14 December 2026 · open source</p>
+          <p class="cv-phase__intro">It started as a local control center for a few CLI agents. It is now a full workspace for developers and teams, free under the AGPL-3.0, with 32 releases published on GitHub between 2 and 14 December 2026.</p>
+          <ul class="exp-bullets">
+            <li><strong>Memory</strong> — one persistent memory per agent plus shared project knowledge, read back after every engine or account switch.</li>
+            <li><strong>Messages and live map</strong> — agents message each other and delegate tasks; the map shows who is talking to whom, next to the services, timers and APIs running on the machine.</li>
+            <li><strong>Accounts and quotas</strong> — several Claude, Codex and Antigravity accounts with their usage at a glance; at a limit, an agent can move to another account or engine in the order you set.</li>
+            <li><strong>Mission browser</strong> — an agent drives a real browser while you watch live, pin a note on the page or take over; you can also lend it a tab of your own Chrome.</li>
+            <li><strong>Plans and board</strong> — a job is split into parts and run now or overnight; each card follows its branch, pull request and CI, and a second model can review the work.</li>
+            <li><strong>Teams</strong> — roles, passkeys, OIDC single sign-on and an audit log; on Linux, each member's agents run in a sandbox (bwrap and Landlock), away from SSH keys and other projects.</li>
+            <li><strong>Plugins and API</strong> — tabs, widgets and agent tools through a plugin SDK, an MCP server and an OpenAI- and Anthropic-compatible model gateway.</li>
+            <li><strong>In development</strong> — a project manager agent that reviews its project on its own and only writes when it finds something worth your time.</li>
+          </ul>
+        </div>
+      `;
     },
   },
   "cellule-rouge": {
